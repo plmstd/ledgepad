@@ -5,6 +5,11 @@
 [![License](https://img.shields.io/github/license/plmstd/ledgepad)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/plmstd/ledgepad/total)](https://github.com/plmstd/ledgepad/releases)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+  <img alt="Ledgepad on a Mac and an iPhone: tabs with commands, snippets and messages, and a copy button next to a line" src="docs/hero-light.png">
+</picture>
+
 A minimal scratchpad for Mac, iPhone and iPad for text you need to keep around briefly and copy again: commands, snippets, texts, messages, API keys. Everything is built around **put it down → copy it**: every line has its own copy button.
 
 One SwiftUI multiplatform target; tabs sync end-to-end encrypted through iCloud. There is also a **Files** section for photos, videos and files you want on all your devices for a while.
@@ -63,6 +68,8 @@ Settings are per device (skins, font, trimming); tab contents sync.
 - **Share › Ledgepad** from Photos or any other app (photos, videos, files, up to 50 at once) adds them to Files and uploads them right away, without opening Ledgepad; the sheet closes by itself when done. Closed early or offline, Ledgepad uploads the rest the next time it opens. The share extension puts the files into an inbox in the app group (`group.io.palmstudio.ledgepad`, `SharedInbox`), and the app takes them over when it becomes active (`FileStore.adoptFiles(fromInbox:)`), without uploading them again
 
 ### Files (Mac)
+
+<img alt="The Files section on the Mac: an icon, a PDF invoice and two pictures" src="docs/files.png">
 
 - **Notes | Files** switch floating at the bottom right in Liquid Glass (View › Notes ⌥⌘1, View › Files ⌥⌘2). The editor stays as it was while Files is shown
 - The sync button in the tab bar (arrows, they turn while it runs; ⌘R) saves, sends and fetches right away, for notes and files
@@ -141,6 +148,7 @@ iOS/
 ShareExtension/  iPhone share extension (Share › Ledgepad): adds to Files and uploads
 Resources/    AppIcon.icon (Icon Composer, one icon for macOS and iOS), asset catalog, Localizable.xcstrings (en + de), PrivacyInfo.xcprivacy (privacy manifest: no tracking, no data collected, UserDefaults reason CA92.1)
 Tests/        Unit tests (Swift Testing) for the shared logic
+docs/         README images
 Scripts/      release.sh (notarized Developer ID build + Sparkle update), publish.sh (GitHub release in plmstd/ledgepad)
 ```
 
@@ -165,7 +173,7 @@ xcodebuild -project Ledgepad.xcodeproj -scheme Ledgepad -destination 'generic/pl
 xcodebuild -project Ledgepad.xcodeproj -scheme Ledgepad -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
 ```
 
-Debugging tip: the launch argument `-LedgepadInMemoryStore YES` starts the app with an in-memory store. In Debug builds, `-LedgepadSeedDemo YES` additionally fills it with sample text, `-LedgepadSeedDemoTabs N` adds tabs, `-LedgepadDebugGutterHover N` shows the copy button on line N, `-LedgepadShowWindow YES` shows the Mac window right away, `-LedgepadSeedDemoFiles YES` adds sample pictures to Files, `-LedgepadShowFiles YES` starts the Mac app in Files, `-LedgepadOpenSettings YES` opens Settings (`-LedgepadSettingsTab style` on the Style tab) and `-LedgepadDebugSelection "location,length"` selects text (handy for screenshots). iOS: `-LedgepadDebugMarkLines "2,4"` shows the drag state for lines 2–4, `-LedgepadSlowFeedback YES` keeps copy confirmations on screen longer. Both: `-LedgepadDebugRemoteEdits YES` simulates an iCloud import every 3 seconds (a line is added at the top of the selected tab), to check live updates without a second device. Launch arguments for the simulator: `xcrun simctl launch booted io.palmstudio.ledgepad -LedgepadInMemoryStore YES -LedgepadSeedDemo YES`.
+Debugging tip: the launch argument `-LedgepadInMemoryStore YES` starts the app with an in-memory store. In Debug builds, `-LedgepadSeedDemo YES` additionally fills it with sample text, `-LedgepadSeedDemoTabs N` adds tabs, `-LedgepadDebugGutterHover N` shows the copy button on line N, `-LedgepadShowWindow YES` shows the Mac window right away, `-LedgepadSeedDemoFiles YES` adds sample pictures to Files, `-LedgepadShowFiles YES` starts the Mac app in Files, `-LedgepadOpenSettings YES` opens Settings (`-LedgepadSettingsTab style` on the Style tab) and `-LedgepadDebugSelection "location,length"` selects text (handy for screenshots). iOS: `-LedgepadDebugMarkLines "2,4"` shows the drag state for lines 2–4, `-LedgepadSlowFeedback YES` keeps copy confirmations on screen longer. Both: `-LedgepadDebugRemoteEdits YES` simulates an iCloud import every 3 seconds (a line is added at the top of the selected tab), to check live updates without a second device. Launch arguments for the simulator: `xcrun simctl launch booted io.palmstudio.ledgepad -LedgepadInMemoryStore YES -LedgepadSeedDemo YES`. For the README images: `-LedgepadSeedShowcase YES` fills the tabs shown there and `-LedgepadSeedFilesFrom <folder>` adds copies of a folder's files to Files.
 
 iPhone/iPad over the network (paired device, see `xcrun devicectl list devices`): `Scripts/install-ios.sh <device id>` builds an ad-hoc signed Release build and installs it. Builds run from Xcode get the *development* push environment, so CloudKit's pushes from the Production database don't reach them; the ad-hoc build behaves like the App Store version.
 

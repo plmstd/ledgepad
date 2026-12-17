@@ -22,7 +22,45 @@ enum DemoContent {
         UserDefaults.standard.bool(forKey: "LedgepadSlowFeedback") ? 6 : 1
     }
 
+    /// `-LedgepadSeedShowcase YES` (with `-LedgepadInMemoryStore YES`): the tabs of the README screenshots.
+    static let showcase = [
+        """
+        Launch day
+        git tag v2.0.0 && git push origin --tags
+        ssh deploy@app.example.com
+        docker compose pull && docker compose up -d
+        export API_KEY=sk-test-7f3a9c21e8b4d6f0
+        https://status.example.com
+        SELECT count(*) FROM signups WHERE day = today();
+
+        Hey team, 2.0 is live! Thanks for all the help 🎉
+        """,
+        """
+        Reply to Alex
+        Thanks Alex! Friday at 10 works for me.
+        I'll bring the draft, see you then.
+        """,
+        """
+        Snippets
+        brew upgrade --greedy
+        xcrun simctl erase all
+        git log --oneline --graph -20
+        """,
+        """
+        Wi-Fi Studio
+        Network: Studio-5G
+        Password: correct-horse-battery
+        """,
+    ]
+
     static func seedIfRequested(into store: TabStore) {
+        if UserDefaults.standard.bool(forKey: "LedgepadSeedShowcase") {
+            store.reload()
+            if let tab = store.selectedTab { store.updateContent(of: tab.id, to: showcase[0]) }
+            for text in showcase.dropFirst() { _ = store.newTab(content: text) }
+            if let first = store.openTabs.first { store.select(first.id) }
+            return
+        }
         guard UserDefaults.standard.bool(forKey: "LedgepadSeedDemo") else { return }
         store.reload()
         if let tab = store.selectedTab { store.updateContent(of: tab.id, to: sample) }
@@ -38,6 +76,17 @@ enum DemoContent {
     /// `-LedgepadSeedDemoFiles YES` (with `-LedgepadInMemoryStore YES`): a few generated pictures and
     /// documents in Files.
     static func seedFilesIfRequested(into files: FileStore) {
+        // `-LedgepadSeedFilesFrom <folder>`: copies of the files in a folder (README screenshots).
+        if let path = UserDefaults.standard.string(forKey: "LedgepadSeedFilesFrom"), files.files.isEmpty {
+            let folder = URL(fileURLWithPath: path)
+            let urls = ((try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [])
+                .filter { !$0.lastPathComponent.hasPrefix(".") }
+                .sorted { $0.lastPathComponent > $1.lastPathComponent }
+            Task {
+                for url in urls { _ = try? await files.add(contentsOf: url) }
+            }
+            return
+        }
         guard UserDefaults.standard.bool(forKey: "LedgepadSeedDemoFiles"), files.files.isEmpty else { return }
         Task {
             let folder = FileManager.default.temporaryDirectory.appendingPathComponent("DemoFiles-\(UUID().uuidString)")
