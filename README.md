@@ -1,5 +1,10 @@
 # Ledgepad
 
+[![Release](https://img.shields.io/github/v/release/plmstd/ledgepad)](https://github.com/plmstd/ledgepad/releases/latest)
+![Platforms](https://img.shields.io/badge/platform-macOS%2015%2B%20%7C%20iOS%2018%2B-blue)
+[![License](https://img.shields.io/github/license/plmstd/ledgepad)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/plmstd/ledgepad/total)](https://github.com/plmstd/ledgepad/releases)
+
 A minimal scratchpad for Mac, iPhone and iPad for text you need to keep around briefly and copy again: commands, snippets, texts, messages, API keys. Everything is built around **put it down → copy it**: every line has its own copy button.
 
 One SwiftUI multiplatform target; tabs sync end-to-end encrypted through iCloud. There is also a **Files** section for photos, videos and files you want on all your devices for a while.
