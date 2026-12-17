@@ -1,0 +1,13 @@
+// Signing and identifiers for the official Ledgepad builds (palmstudio GmbH).
+//
+// To build Ledgepad with your own Apple developer account, copy Config/Local.xcconfig.example
+// to Config/Local.xcconfig and put your values there. That file is not checked in and
+// overrides the values below.
+//
+// The CloudKit container (iCloud.<bundle id>) and the app group (group.<bundle id>) are
+// derived from APP_BUNDLE_ID in project.yml.
+
+APP_BUNDLE_ID = io.palmstudio.ledgepad
+DEVELOPMENT_TEAM = 2244MP44PP
+
+#include? "Local.xcconfig"

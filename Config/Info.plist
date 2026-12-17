@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>LedgepadAppGroup</key>
+	<string>$(APP_GROUP_ID)</string>
+	<key>LedgepadCloudKitContainer</key>
+	<string>$(CLOUDKIT_CONTAINER_ID)</string>
+	<key>LedgepadCodeSigningAllowed</key>
+	<string>$(CODE_SIGNING_ALLOWED)</string>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://github.com/plmstd/ledgepad/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>HyJbN4QZb1Ry80yIj0D+31Y3d4hUH0xEkQdP4YjtsDg=</string>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

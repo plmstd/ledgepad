@@ -1,0 +1,135 @@
+# Ledgepad – XcodeGen spec
+# Generate the Xcode project with:  xcodegen generate
+#
+# Bundle ID and team live in Config/Signing.xcconfig; to build with your own Apple
+# developer account, put yours into Config/Local.xcconfig (see Local.xcconfig.example).
+# The CloudKit container defaults to iCloud.<bundle id> and is used both in the
+# entitlements and (via Info.plist) at runtime.
+
+name: Ledgepad
+
+options:
+  bundleIdPrefix: io.palmstudio
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  deploymentTarget:
+    macOS: "15.0"
+    iOS: "18.0"
+
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+
+settings:
+  base:
+    CLOUDKIT_CONTAINER_ID: iCloud.$(APP_BUNDLE_ID)
+    # iPhone: shared by the app and its share extension (files shared to Ledgepad wait there).
+    APP_GROUP_ID: group.$(APP_BUNDLE_ID)
+    MARKETING_VERSION: "1.5.38"
+    CURRENT_PROJECT_VERSION: "64"
+    SWIFT_VERSION: "5.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 2.0.0
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.6.0
+
+targets:
+  Ledgepad:
+    type: application
+    platform: auto
+    supportedDestinations: [macOS, iOS]
+    sources:
+      - path: Shared
+      - path: macOS
+        destinationFilters: [macOS]
+      - path: iOS
+        destinationFilters: [iOS]
+      - path: Resources
+    dependencies:
+      - package: KeyboardShortcuts
+        destinationFilters: [macOS]
+      - package: Sparkle
+        destinationFilters: [macOS]
+      - target: LedgepadShare
+        destinationFilters: [iOS]
+    settings:
+      base:
+        PRODUCT_NAME: Ledgepad
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Ledgepad
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # macOS: menu bar app (no Dock icon until the window is shown), hardened runtime for Developer ID
+        "INFOPLIST_KEY_LSUIElement[sdk=macosx*]": YES
+        "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES
+        # Embedded frameworks (Sparkle) live in Contents/Frameworks on the Mac
+        "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": "$(inherited) @executable_path/../Frameworks"
+        # iOS placeholder
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]": YES
+        "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]": YES
+        "INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription[sdk=iphone*]": "Ledgepad saves photos and videos from Files to your photo library when you ask it to."
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone[sdk=iphone*]": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphone*]": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        TARGETED_DEVICE_FAMILY: "1,2"
+      configs:
+        Debug:
+          # Debug builds talk to the CloudKit *Development* environment
+          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/Ledgepad-macOS-Debug.entitlements
+          "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Config/Ledgepad-iOS-Debug.entitlements
+          "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Config/Ledgepad-iOS-Debug.entitlements
+        Release:
+          # Release builds (Developer ID) talk to the CloudKit *Production* environment
+          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/Ledgepad-macOS-Release.entitlements
+          "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Config/Ledgepad-iOS-Release.entitlements
+          "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Config/Ledgepad-iOS-Release.entitlements
+    scheme:
+      testTargets:
+        - LedgepadTests
+
+  # iPhone: "Share > Ledgepad" puts photos, videos and files into Files and uploads them.
+  LedgepadShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+      - path: Shared
+      - path: Resources/Localizable.xcstrings
+    settings:
+      base:
+        PRODUCT_NAME: LedgepadShare
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).share
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/ShareExtension-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Ledgepad
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_ENTITLEMENTS: Config/LedgepadShare.entitlements
+
+  LedgepadTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+      # The shared logic is compiled directly into the (host-less) test bundle,
+      # so tests run without launching the menu bar app.
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic

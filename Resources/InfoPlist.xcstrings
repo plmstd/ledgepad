@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Shown when saving a photo or video from Files to Photos for the first time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledgepad sichert Fotos und Videos aus „Dateien“ in deiner Fotomediathek, wenn du es möchtest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledgepad saves photos and videos from Files to your photo library when you ask it to."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

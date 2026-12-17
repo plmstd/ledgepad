@@ -1,0 +1,9 @@
+// Copy this file to Config/Local.xcconfig (not checked in) to build with your own Apple
+// developer account. Then run `xcodegen generate`.
+
+// Your team ID: developer.apple.com › Account › Membership details.
+DEVELOPMENT_TEAM = ABCDE12345
+
+// A bundle ID of your own. Ledgepad also uses iCloud.<bundle id> as its CloudKit container
+// and group.<bundle id> as its app group (iPhone), so Xcode registers those for your team.
+APP_BUNDLE_ID = com.example.ledgepad
