@@ -12,6 +12,15 @@
 
 A minimal scratchpad for Mac, iPhone and iPad for text you need to keep around briefly and copy again: commands, snippets, texts, messages, API keys. Everything is built around **put it down → copy it**: every line has its own copy button.
 
+<p align="center">
+  <a href="https://github.com/plmstd/ledgepad/releases/latest/download/Ledgepad.zip">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/download-dark.png">
+      <img alt="Download for Mac: free, macOS 15 or later" src="docs/download-light.png" width="288">
+    </picture>
+  </a>
+</p>
+
 One SwiftUI multiplatform target; tabs sync end-to-end encrypted through iCloud. There is also a **Files** section for photos, videos and files you want on all your devices for a while.
 
 Made by [palmstudio](https://palmstudio.io). Free and open source under the [GPL-3.0](LICENSE).
